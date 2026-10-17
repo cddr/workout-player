@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebGL figure</title>
+<style>
+  body { margin: 0; background: #f6f6f4; }
+  main { font-family: system-ui, sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; text-align: center; }
+  canvas { display: block; width: 100%; aspect-ratio: 1; touch-action: none; cursor: grab; }
+</style>
+</head>
+<body>
+<main>
+  <h1>WebGL figure</h1>
+  <p>One exercise in 3D. The camera pans slowly round the figure until you interact. Drag to
+     turn it and tilt the view. Pinch or use the mouse wheel to zoom.
+     Run this from a local server. Options go in the URL:
+     <code>?exercise=neck-tilt</code> (default <code>heel-kicks</code>) and
+     <code>?style=line</code> (default) for the line-art look, <code>?style=body</code> for the shaded
+     body, and <code>?style=capsules</code> for the plain stick version.</p>
+  <canvas id="figure"></canvas>
+</main>
+
+<script type="module">
+  import { figureFrame } from "../../src/index.js";
+  import { retarget } from "./character.js";
+
+  const params = new URLSearchParams(location.search);
+  const exercise = params.get("exercise") ?? "heel-kicks";
+  const style = params.get("style") ?? "line";
+
+  const canvas = document.getElementById("figure");
+  const gl = canvas.getContext("webgl");
+  if (!gl) throw new Error("WebGL is not available in this browser");
+
+  // Shaders. The model matrix places each mesh in the world. The rotation keeps normals
+  // pointing the right way when a bone is stretched into place.
+  const vertexSource = `
+    attribute vec3 aPosition;
+    attribute vec3 aNormal;
+    uniform mat4 uModel;
+    uniform mat4 uViewProj;
+    uniform mat3 uRotation;
+    uniform float uOutline;
+    varying vec3 vNormal;
+    varying vec3 vPosition;
+    void main() {
+      vNormal = uRotation * aNormal;
+      vPosition = (uModel * vec4(aPosition, 1.0)).xyz;
+      gl_Position = uViewProj * uModel * vec4(aPosition + aNormal * uOutline, 1.0);
+    }`;
+  const fragmentSource = `
+    precision mediump float;
+    uniform vec3 uColor;
+    uniform vec3 uColorB;
+    uniform float uAmbient;
+    uniform float uShadow;
+    uniform vec2 uShadowCentre;
+    uniform float uShadowRadius;
+    uniform vec3 uCentre;
+    uniform vec3 uViewDir;
+    uniform float uDepthFade;
+    uniform float uChecker;
+    uniform float uSquare;
+    uniform vec3 uFog;
+    uniform float uFogAmount;
+    uniform float uFogNear;
+    uniform float uFogFar;
+    varying vec3 vNormal;
+    varying vec3 vPosition;
+    void main() {
+      vec3 light = normalize(vec3(0.4, 0.8, 0.6));
+      float diffuse = max(dot(normalize(vNormal), light), 0.0);
+      vec3 color = uColor;
+      if (uChecker > 0.5) {
+        float square = mod(floor(vPosition.x / uSquare) + floor(vPosition.z / uSquare), 2.0);
+        color = mix(uColor, uColorB, square);
+      }
+      color *= uAmbient + (1.0 - uAmbient) * diffuse;
+      // Depth fade, as in the original stroke opacity: parts further from the viewer than
+      // the figure's centre lighten towards the background.
+      float depth = dot(vPosition - uCentre, uViewDir);
+      color = mix(color, uFog, uDepthFade * 0.7 * smoothstep(-30.0, 30.0, depth));
+      float fromCentre = length(vPosition.xz);
+      float fade = uFogAmount * smoothstep(uFogNear, uFogFar, fromCentre);
+      // The shadow is a translucent dark pool that fades out at its edge.
+      float alpha = 1.0;
+      if (uShadow > 0.5) {
+        float r = length((vPosition.xz - uShadowCentre) / uShadowRadius);
+        alpha = 0.3 * (1.0 - smoothstep(0.3, 1.0, r));
+        color = vec3(0.0);
+      }
+      gl_FragColor = vec4(mix(color, uFog, fade), alpha);
+    }`;
+
+  function compile(type, source) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+    return shader;
+  }
+  const program = gl.createProgram();
+  gl.attachShader(program, compile(gl.VERTEX_SHADER, vertexSource));
+  gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fragmentSource));
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  gl.enable(gl.DEPTH_TEST);
+  // The meshes are wound clockwise seen from outside, so clockwise counts as the front.
+  gl.frontFace(gl.CW);
+
+  const aPosition = gl.getAttribLocation(program, "aPosition");
+  const aNormal = gl.getAttribLocation(program, "aNormal");
+  const uModel = gl.getUniformLocation(program, "uModel");
+  const uViewProj = gl.getUniformLocation(program, "uViewProj");
+  const uRotation = gl.getUniformLocation(program, "uRotation");
+  const uColor = gl.getUniformLocation(program, "uColor");
+  const uColorB = gl.getUniformLocation(program, "uColorB");
+  const uOutline = gl.getUniformLocation(program, "uOutline");
+  const uAmbient = gl.getUniformLocation(program, "uAmbient");
+  const uShadow = gl.getUniformLocation(program, "uShadow");
+  const uShadowCentre = gl.getUniformLocation(program, "uShadowCentre");
+  const uShadowRadius = gl.getUniformLocation(program, "uShadowRadius");
+  const uCentre = gl.getUniformLocation(program, "uCentre");
+  const uViewDir = gl.getUniformLocation(program, "uViewDir");
+  const uDepthFade = gl.getUniformLocation(program, "uDepthFade");
+  const uChecker = gl.getUniformLocation(program, "uChecker");
+  const uSquare = gl.getUniformLocation(program, "uSquare");
+  const uFog = gl.getUniformLocation(program, "uFog");
+  const uFogAmount = gl.getUniformLocation(program, "uFogAmount");
+  const uFogNear = gl.getUniformLocation(program, "uFogNear");
+  const uFogFar = gl.getUniformLocation(program, "uFogFar");
+  gl.enableVertexAttribArray(aPosition);
+  gl.enableVertexAttribArray(aNormal);
+
+  // Meshes. A static mesh is uploaded once and drawn many times with different matrices.
+  // A dynamic mesh is re-uploaded each frame, for the body, which is rebuilt from the pose.
+  function buildMesh(positions, normals, indices) {
+    const upload = (data) => {
+      const buffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+      return buffer;
+    };
+    const index = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, index);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
+    return { position: upload(positions), normal: upload(normals), index, count: indices.length };
+  }
+
+  function dynamicMesh() {
+    return { position: gl.createBuffer(), normal: gl.createBuffer(), index: gl.createBuffer(), count: 0 };
+  }
+
+  function uploadGeometry(mesh, g) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.position);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(g.positions), gl.DYNAMIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.normal);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(g.normals), gl.DYNAMIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.index);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(g.indices), gl.DYNAMIC_DRAW);
+    mesh.count = g.indices.length;
+  }
+
+  // A cylinder of radius 1 and height 1, standing on y = 0 to y = 1. Its sides only;
+  // the joint spheres cover the ends.
+  function cylinderMesh(segments) {
+    const positions = [], normals = [], indices = [];
+    for (let i = 0; i <= segments; i++) {
+      const t = (i / segments) * Math.PI * 2;
+      const x = Math.cos(t), z = Math.sin(t);
+      positions.push(x, 0, z, x, 1, z);
+      normals.push(x, 0, z, x, 0, z);
+    }
+    for (let i = 0; i < segments; i++) {
+      const a = i * 2;
+      indices.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+    }
+    return buildMesh(positions, normals, indices);
+  }
+
+  // A sphere of radius 1.
+  function sphereMesh(rings, segments) {
+    const positions = [], normals = [], indices = [];
+    for (let i = 0; i <= rings; i++) {
+      const phi = (i / rings) * Math.PI;
+      for (let j = 0; j <= segments; j++) {
+        const theta = (j / segments) * Math.PI * 2;
+        const x = Math.sin(phi) * Math.cos(theta), y = Math.cos(phi), z = Math.sin(phi) * Math.sin(theta);
+        positions.push(x, y, z);
+        normals.push(x, y, z);
+      }
+    }
+    for (let i = 0; i < rings; i++) {
+      for (let j = 0; j < segments; j++) {
+        const a = i * (segments + 1) + j, b = a + segments + 1;
+        indices.push(a, b, a + 1, a + 1, b, b + 1);
+      }
+    }
+    return buildMesh(positions, normals, indices);
+  }
+
+  // A large square on the floor, y = 0. It fades into the background before its edge, so
+  // the edge never shows.
+  const floorExtent = 1500;
+  const floor = buildMesh(
+    [-floorExtent, 0, -floorExtent, floorExtent, 0, -floorExtent, -floorExtent, 0, floorExtent, floorExtent, 0, floorExtent],
+    [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0],
+    [0, 2, 1, 1, 2, 3],
+  );
+  const cylinder = cylinderMesh(16);
+  const sphere = sphereMesh(10, 16);
+  const torsoMesh = dynamicMesh();
+  const partsMesh = dynamicMesh();
+  const accentMesh = dynamicMesh();
+
+  // Vector and matrix helpers. Matrices are column-major, as WebGL expects.
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const scale = (a, k) => a.map((v) => v * k);
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const len = (a) => Math.hypot(...a);
+  const normalize = (a) => scale(a, 1 / len(a));
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  function multiply(a, b) {
+    const out = new Float32Array(16);
+    for (let c = 0; c < 4; c++) {
+      for (let r = 0; r < 4; r++) {
+        let sum = 0;
+        for (let k = 0; k < 4; k++) sum += a[k * 4 + r] * b[c * 4 + k];
+        out[c * 4 + r] = sum;
+      }
+    }
+    return out;
+  }
+
+  function perspective(fovy, aspect, near, far) {
+    const f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
+    return new Float32Array([
+      f / aspect, 0, 0, 0,
+      0, f, 0, 0,
+      0, 0, (far + near) * nf, -1,
+      0, 0, 2 * far * near * nf, 0,
+    ]);
+  }
+
+  function lookAt(eye, target, up) {
+    const z = normalize(sub(eye, target));
+    const x = normalize(cross(up, z));
+    const y = cross(z, x);
+    return new Float32Array([
+      x[0], y[0], z[0], 0,
+      x[1], y[1], z[1], 0,
+      x[2], y[2], z[2], 0,
+      -dot(x, eye), -dot(y, eye), -dot(z, eye), 1,
+    ]);
+  }
+
+  const identity = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+  const identity3 = new Float32Array([1, 0, 0, 0, 1, 0, 0, 0, 1]);
+  // A translation up by y, as a model matrix.
+  const lift = (y) => new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, y, 0, 1]);
+
+  // A bone from p0 to p1 with radius r. The cylinder's y axis is stretched along the bone,
+  // and its x and z axes are the two directions across it.
+  function boneTransform(p0, p1, r) {
+    const d = sub(p1, p0);
+    const length = len(d);
+    const up = scale(d, 1 / length);
+    const helper = Math.abs(up[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+    const a = normalize(cross(helper, up));
+    const b = cross(up, a);
+    return {
+      model: new Float32Array([...scale(a, r), 0, ...scale(up, length), 0, ...scale(b, r), 0, ...p0, 1]),
+      rotation: new Float32Array([...a, ...up, ...b]),
+    };
+  }
+
+  function pointTransform(p, r) {
+    return new Float32Array([r, 0, 0, 0, 0, r, 0, 0, 0, 0, r, 0, p[0], p[1], p[2], 1]);
+  }
+
+  function draw(mesh, model, rotation, color) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.position);
+    gl.vertexAttribPointer(aPosition, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.normal);
+    gl.vertexAttribPointer(aNormal, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.index);
+    gl.uniformMatrix4fv(uModel, false, model);
+    gl.uniformMatrix3fv(uRotation, false, rotation);
+    gl.uniform3fv(uColor, color);
+    gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
+  }
+
+  // The figure's joints use the 200 by 200 canvas, with y going down and the floor at 192.
+  // Here the figure stands on y = 0 with y going up, and x is centred on 100. The figure's
+  // yawOffset turns it about the vertical axis, the same way the SVG renderer does.
+  function world(p, turn) {
+    const c = Math.cos(turn), s = Math.sin(turn);
+    const x = p[0] - 100, z = p[2] || 0;
+    return [x * c + z * s, 192 - p[1], z * c - x * s];
+  }
+
+  // Procedural body geometry. Everything is built in world space each frame, so the
+  // geometry is written as positions and normals, with no per-part transforms.
+  function newGeometry() {
+    return { positions: [], normals: [], indices: [] };
+  }
+
+  // A ring is a list of [position, normal] pairs. Each ring has the same count, and the
+  // last pair repeats the first so the surface closes. Rings are joined into quads.
+  function addRings(g, rings) {
+    const base = g.positions.length / 3;
+    const count = rings[0].length;
+    for (const ring of rings) {
+      for (const [p, n] of ring) {
+        g.positions.push(...p);
+        g.normals.push(...n);
+      }
+    }
+    for (let r = 0; r + 1 < rings.length; r++) {
+      for (let s = 0; s < count - 1; s++) {
+        const a = base + r * count + s, b = a + count;
+        g.indices.push(a, b, a + 1, a + 1, b, b + 1);
+      }
+    }
+  }
+
+  // An ellipse in the plane of the axes a and b, with radius rx along a and ry along b.
+  function ellipseRing(c, a, b, rx, ry, segs) {
+    const ring = [];
+    for (let s = 0; s <= segs; s++) {
+      const t = (s / segs) * Math.PI * 2, cos = Math.cos(t), sin = Math.sin(t);
+      const p = add(c, add(scale(a, rx * cos), scale(b, ry * sin)));
+      const n = normalize(add(scale(a, cos / rx), scale(b, sin / ry)));
+      ring.push([p, n]);
+    }
+    return ring;
+  }
+
+  // Two axes that are at right angles to the direction d.
+  function basis(d) {
+    const helper = Math.abs(d[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+    const a = normalize(cross(helper, d));
+    return [a, cross(d, a)];
+  }
+
+  // A tube from p0 to p1 that tapers from radius r0 to r1.
+  function addTube(g, p0, p1, r0, r1) {
+    if (len(sub(p1, p0)) < 1e-6) return;
+    const [a, b] = basis(normalize(sub(p1, p0)));
+    const rings = [0, 1].map((t) => ellipseRing(lerpPoint(p0, p1, t), a, b, lerp(r0, r1, t), lerp(r0, r1, t), 12));
+    addRings(g, rings);
+  }
+
+  function lerpPoint(p, q, t) {
+    return [lerp(p[0], q[0], t), lerp(p[1], q[1], t), lerp(p[2], q[2], t)];
+  }
+
+  // An ellipsoid with centre c. X, Y and Z are its axes, each a vector whose length is the
+  // radius along it. The axes are assumed to be at right angles.
+  function addEllipsoid(g, c, X, Y, Z) {
+    const rings = 8, segs = 12;
+    const Xh = normalize(X), Yh = normalize(Y), Zh = normalize(Z);
+    const rX = len(X), rY = len(Y), rZ = len(Z);
+    const list = [];
+    for (let i = 0; i <= rings; i++) {
+      const phi = (i / rings) * Math.PI, ring = [];
+      for (let s = 0; s <= segs; s++) {
+        const theta = (s / segs) * Math.PI * 2;
+        const ux = Math.sin(phi) * Math.cos(theta), uy = Math.cos(phi), uz = Math.sin(phi) * Math.sin(theta);
+        const p = add(c, add(add(scale(X, ux), scale(Y, uy)), scale(Z, uz)));
+        const n = normalize(add(add(scale(Xh, ux / rX), scale(Yh, uy / rY)), scale(Zh, uz / rZ)));
+        ring.push([p, n]);
+      }
+      list.push(ring);
+    }
+    addRings(g, list);
+  }
+
+  function addSphere(g, c, r) {
+    addEllipsoid(g, c, [r, 0, 0], [0, r, 0], [0, 0, r]);
+  }
+
+  // The torso, a loft of ellipses along the spine. The spine is a quadratic curve from the
+  // top of the spine to the hip, through the control point. Each ellipse is at right angles
+  // to the spine, and its width follows the shoulders into the hips. The last band, at the
+  // hip, goes into its own geometry so it can take the accent colour.
+  function addTorso(g, band, top, control, bottom, side, shoulderHalf, slim) {
+    const steps = 8, segs = 14;
+    const rings = [];
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const u = 1 - t;
+      const center = add(add(scale(top, u * u), scale(control, 2 * u * t)), scale(bottom, t * t));
+      const tangent = normalize(add(scale(sub(control, top), 2 * u), scale(sub(bottom, control), 2 * t)));
+      const s = normalize(sub(side, scale(tangent, dot(side, tangent))));
+      const f = cross(tangent, s);
+      const halfWidth = (lerp(shoulderHalf, 11, t) + 1.5 * Math.sin(Math.PI * t)) * slim;
+      const depth = lerp(8.5, 10, t) * slim;
+      rings.push(ellipseRing(center, s, f, halfWidth, depth, segs));
+    }
+    addRings(g, rings.slice(0, steps));
+    addRings(band, rings.slice(steps - 1));
+  }
+
+  // The head, an ellipsoid with its up axis along up.
+  function addHead(g, head, up) {
+    let f = sub([0, 0, 1], scale(up, up[2]));
+    if (len(f) < 0.3) f = sub([1, 0, 0], scale(up, up[0]));
+    f = normalize(f);
+    const side = cross(up, f);
+    addEllipsoid(g, head, scale(side, 9), scale(up, 11), scale(f, 10));
+  }
+
+  // Build the body from one pose. The torso and the skin parts go into separate geometries,
+  // so they can be drawn in different colours.
+  // slim scales the limbs, joints and torso. The line-art look uses a slimmer body.
+  function buildBody(pose, turn, slim = 1) {
+    const torso = newGeometry(), parts = newGeometry(), accent = newGeometry();
+    const at = (name) => {
+      const p = pose[name] || (name.startsWith("sh") ? pose.sh : undefined);
+      return p && world(p, turn);
+    };
+    const sh = at("sh"), hip = at("hip"), head = at("head"), hm = at("hm");
+    if (!sh || !hip) return { torso, parts, accent };
+
+    const sh1 = at("sh1") || sh, sh2 = at("sh2") || sh;
+    const side = len(sub(sh1, sh2)) > 1e-6 ? sub(sh1, sh2) : [1, 0, 0];
+    const shoulderHalf = Math.max(10, len(side) / 2 + 4);
+    const control = pose.sc ? at("sc") : scale(add(sh, hip), 0.5);
+    addTorso(torso, accent, sh, control, hip, side, shoulderHalf, slim);
+
+    // The neck runs from the top of the spine to the neck point, then up into the base of
+    // the head. The head's up axis follows the head mark, which tilts with the head.
+    const base = at("nk") || sh;
+    if (head) {
+      const headUp = hm ? normalize(sub(hm, head)) : normalize(sub(head, base));
+      addTube(parts, sh, base, 4.5 * slim, 4.5 * slim);
+      addTube(parts, base, sub(head, scale(headUp, 8)), 4.5 * slim, 4.5 * slim);
+      addHead(parts, head, headUp);
+    }
+    addSphere(parts, sh1, 5 * slim);
+    addSphere(parts, sh2, 5 * slim);
+    addSphere(parts, hip, 5.5 * slim);
+
+    const addArm = (shoulder, elbow, wrist, hand) => {
+      if (!elbow) return;
+      addTube(parts, shoulder, elbow, 4.5 * slim, 3.5 * slim);
+      addSphere(parts, elbow, 4 * slim);
+      if (wrist) {
+        addTube(parts, elbow, wrist, 3.5 * slim, 2.8 * slim);
+        if (hand) addTube(parts, wrist, hand, 2.8 * slim, 2.5 * slim);
+      } else if (hand) {
+        addTube(parts, elbow, hand, 3.5 * slim, 2.8 * slim);
+      }
+      if (hand) addSphere(parts, hand, 3.5 * slim);
+    };
+    addArm(sh1, at("el"), at("wr"), at("ha"));
+    addArm(sh2, at("el2"), at("wr2"), at("ha2"));
+
+    const addLeg = (knee, ankle) => {
+      if (!knee) return;
+      addTube(parts, hip, knee, 7 * slim, 5.5 * slim);
+      addSphere(parts, knee, 5.5 * slim);
+      if (ankle) {
+        addTube(parts, knee, ankle, 5.5 * slim, 3.5 * slim);
+        addSphere(parts, ankle, 4 * slim);
+      }
+    };
+    addLeg(at("kn"), at("an"));
+    addLeg(at("kn2"), at("an2"));
+
+    return { torso, parts, accent };
+  }
+
+  // The camera orbits the figure's middle. Yaw turns it around the vertical axis, pitch
+  // raises or lowers the eye, and distance zooms in and out. Dragging with one pointer turns
+  // and tilts, and pinching or the mouse wheel zooms.
+  const view = { yaw: 25 * Math.PI / 180, pitch: 0.1, distance: 520 };
+  const target = [0, 96, 0];
+  const minDistance = 260, maxDistance = 900;
+  // When nobody is interacting, the camera pans slowly round the figure, one turn in 24
+  // seconds, and its pitch bobs gently. Neither happens for people who ask for reduced
+  // motion. The idle weight eases in and out, so the camera doesn't jump when a drag starts
+  // or ends.
+  const panSpeed = (2 * Math.PI) / 24000;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const pointers = new Map();
+  let pinchGap = null;
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+  canvas.addEventListener("pointerdown", (e) => {
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    canvas.setPointerCapture(e.pointerId);
+    canvas.style.cursor = "grabbing";
+    pinchGap = null;
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    const prev = pointers.get(e.pointerId);
+    if (!prev) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 1) {
+      view.yaw += (e.clientX - prev.x) * 0.01;
+      view.pitch = clamp(view.pitch + (e.clientY - prev.y) * 0.01, -1.4, 1.4);
+    } else if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      const gap = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinchGap) view.distance = clamp(view.distance * pinchGap / gap, minDistance, maxDistance);
+      pinchGap = gap;
+    }
+  });
+  const endPointer = (e) => {
+    pointers.delete(e.pointerId);
+    pinchGap = null;
+    if (pointers.size === 0) canvas.style.cursor = "grab";
+  };
+  canvas.addEventListener("pointerup", endPointer);
+  canvas.addEventListener("pointercancel", endPointer);
+  canvas.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    view.distance = clamp(view.distance * Math.exp(e.deltaY * 0.001), minDistance, maxDistance);
+  }, { passive: false });
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    gl.viewport(0, 0, w, h);
+  }
+
+  // The stick version: capsules for the bones, spheres for the joints.
+  const chains = [
+    ["head", "sh"],
+    ["sh", "hip"],
+    ["sh1", "sh2"],
+    ["sh1", "el", "wr", "ha"],
+    ["sh2", "el2", "wr2", "ha2"],
+    ["hip", "kn", "an"],
+    ["hip", "kn2", "an2"],
+  ];
+  const jointNames = ["sh", "sh1", "sh2", "hip", "el", "wr", "ha", "el2", "wr2", "ha2", "kn", "an", "kn2", "an2"];
+  const boneRadius = 4;
+  const jointRadius = 4.5;
+  const headRadius = 11;
+  // The figure is greyscale, as the original stick figure was. The hip joint takes the
+  // site's accent (--accent in light mode), as the original hip dot did.
+  const bodyColor = [0.36, 0.36, 0.36];
+  const accentColor = [0.859, 0.153, 0.467];
+  // The checker's second colour is the accent, faded into the background so it stays quiet.
+  const background = [0.96, 0.96, 0.95];
+  const floorColor = [0.82, 0.82, 0.8];
+  // The line-art look: a near-white fill with an ink outline, drawn behind it.
+  const lineFill = [0.98, 0.98, 0.97];
+  const inkColor = [0.07, 0.07, 0.07];
+  const outlineWidth = 2;
+  const floorAccent = background.map((c, i) => c + (accentColor[i] - c) * 0.1);
+  gl.uniform3fv(uFog, background);
+  gl.uniform3fv(uColorB, floorAccent);
+  gl.uniform1f(uSquare, 60);
+  gl.uniform1f(uFogNear, 250);
+  gl.uniform1f(uFogFar, 1100);
+
+  function drawCapsules(pose, turn) {
+    const at = (p) => world(p, turn);
+    const joint = (name) => pose[name] || (name.startsWith("sh") ? pose.sh : undefined);
+    for (const chain of chains) {
+      const points = chain.map(joint).filter(Boolean).map(at);
+      for (let i = 0; i + 1 < points.length; i++) {
+        const { model, rotation } = boneTransform(points[i], points[i + 1], boneRadius);
+        draw(cylinder, model, rotation, bodyColor);
+      }
+    }
+    if (pose.head) draw(sphere, pointTransform(at(pose.head), headRadius), identity3, bodyColor);
+    for (const name of jointNames) {
+      if (name === "hip" || !pose[name]) continue;
+      draw(sphere, pointTransform(at(pose[name]), jointRadius), identity3, bodyColor);
+    }
+    if (pose.hip) draw(sphere, pointTransform(at(pose.hip), 5.5), identity3, accentColor);
+  }
+
+  // The body: built each frame from the pose, then drawn with identity transforms.
+  // The line-art look draws each part's outline first. The outline is the part pushed out
+  // along its normals, with only its back faces drawn, so it shows as a rim behind the fill.
+  function drawBody(pose, turn, line) {
+    const { torso, parts, accent } = buildBody(pose, turn, line ? 0.75 : 1);
+    uploadGeometry(torsoMesh, torso);
+    uploadGeometry(partsMesh, parts);
+    uploadGeometry(accentMesh, accent);
+    gl.uniform1f(uAmbient, line ? 0.85 : 0.35);
+    if (line) {
+      gl.enable(gl.CULL_FACE);
+      gl.cullFace(gl.FRONT);
+      gl.uniform1f(uOutline, outlineWidth);
+      for (const mesh of [torsoMesh, partsMesh, accentMesh]) draw(mesh, identity, identity3, inkColor);
+      gl.uniform1f(uOutline, 0);
+      gl.disable(gl.CULL_FACE);
+    }
+    const fill = line ? lineFill : bodyColor;
+    draw(torsoMesh, identity, identity3, fill);
+    draw(partsMesh, identity, identity3, fill);
+    draw(accentMesh, identity, identity3, accentColor);
+  }
+
+  const exerciseData = await (await fetch(`${exercise}.json`)).json();
+  const figure = exerciseData.figure;
+  const floorY = 192;
+  const tempo = figure.tempo ?? 1;
+  const hop = figure.hop ?? null;
+  const start = performance.now();
+
+  let lastFrame = null;
+  let idleWeight = 0;
+  function frame(now) {
+    resize();
+    const dt = lastFrame === null ? 0 : Math.min(now - lastFrame, 100);
+    lastFrame = now;
+    const idle = pointers.size === 0 && !reducedMotion.matches ? 1 : 0;
+    idleWeight += (idle - idleWeight) * (1 - Math.exp(-dt / 400));
+    view.yaw += dt * panSpeed * idleWeight;
+    const pitch = clamp(view.pitch + idleWeight * 0.2 * Math.sin((2 * Math.PI * now) / 16000), -1.4, 1.4);
+
+    // Example-only settings from the exercise file: tempo speeds the animation up, and hop
+    // lifts the whole body between poses, peaking while both feet are off the floor.
+    const elapsed = (now - start) * tempo;
+    const { pose: exercisePose } = figureFrame(figure, elapsed, now);
+    const pose = retarget(exercisePose, { ground: !hop });
+    if (hop) {
+      // Each swing goes from one planted foot to the other. The body is blended from pinning
+      // the first foot to pinning the second, so the planted foot stays on the floor, and the
+      // hop lifts the whole body on top.
+      const step = (elapsed / 1200) % 2;
+      const swing = Math.floor(step);
+      const [from, to] = swing === 0 ? hop.stance : [hop.stance[1], hop.stance[0]];
+      const u = step - swing;
+      const shift = (1 - u) * (floorY - pose[from][1]) + u * (floorY - pose[to][1]);
+      const lift = hop.height * Math.sin(Math.PI * u);
+      for (const key in pose) pose[key] = [pose[key][0], pose[key][1] + shift - lift, pose[key][2]];
+    }
+    const turn = (figure.yawOffset || 0) * Math.PI / 180;
+    const eye = [
+      target[0] + view.distance * Math.sin(view.yaw) * Math.cos(pitch),
+      target[1] + view.distance * Math.sin(pitch),
+      target[2] + view.distance * Math.cos(view.yaw) * Math.cos(pitch),
+    ];
+    const viewProj = multiply(
+      perspective(0.6, canvas.width / canvas.height, 5, 6000),
+      lookAt(eye, target, [0, 1, 0]),
+    );
+    gl.clearColor(background[0], background[1], background[2], 1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.uniformMatrix4fv(uViewProj, false, viewProj);
+    gl.uniform1f(uChecker, 1);
+    gl.uniform1f(uFogAmount, 1);
+    gl.uniform1f(uAmbient, 0.35);
+    gl.uniform1f(uDepthFade, 0);
+    gl.uniform3fv(uCentre, target);
+    gl.uniform3fv(uViewDir, normalize(sub(target, eye)));
+    draw(floor, identity, identity3, floorColor);
+    gl.uniform1f(uChecker, 0);
+    gl.uniform1f(uFogAmount, 0);
+
+    // The soft shadow sits just above the floor, under the hip. It's drawn over the floor
+    // only, so it doesn't write depth and the body is drawn over it.
+    const hipWorld = world(pose.hip, turn);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.depthMask(false);
+    gl.uniform1f(uShadow, 1);
+    gl.uniform2f(uShadowCentre, hipWorld[0], hipWorld[2]);
+    gl.uniform1f(uShadowRadius, 70);
+    draw(floor, lift(0.5), identity3, [0, 0, 0]);
+    gl.uniform1f(uShadow, 0);
+    gl.depthMask(true);
+    gl.disable(gl.BLEND);
+    gl.uniform1f(uDepthFade, 1);
+    if (style === "capsules") drawCapsules(pose, turn);
+    else drawBody(pose, turn, style === "line");
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+</script>
+</body>
+</html>
