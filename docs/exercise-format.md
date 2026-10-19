@@ -48,6 +48,7 @@ Add the routine to `routines.json` to show it on the home page:
 | `name` | yes | Shown on the timer and in the routine list |
 | `audio` | yes | Path to the spoken clip, for example `audio/plank.m4a` |
 | `say` | no | The phrase to speak when generating the clip. Defaults to `name` |
+| `description` | no | A short description of the movement, for the exercise's page on the site. The timer doesn't show it. The site asks for 40 to 400 characters |
 | `duration` | no | Default duration in seconds, used when a routine doesn't set one |
 | `figure` | no | The stick figure. Without one, the exercise has no figure |
 
