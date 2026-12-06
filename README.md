@@ -34,6 +34,9 @@ timer.start();
   **`figureParts(pose, yaw)`** and **`figureMarkup(pose, yaw)`** draw it as SVG.
 - **`cuePaths`** gives the content paths for the spoken cues.
 
+TypeScript declarations are included (`src/index.d.ts`), so editors and TypeScript projects get
+types for all of the above without a separate `@types` package.
+
 ## Content format
 
 Routines, exercises and figures are JSON files. See [docs/exercise-format.md](docs/exercise-format.md).
