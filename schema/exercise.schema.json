@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/cddr/workout-player/schema/exercise.schema.json",
+  "title": "Exercise",
+  "description": "One exercise: its name, its spoken clip and its stick figure. See docs/exercise-format.md.",
+  "type": "object",
+  "required": [
+    "name",
+    "audio"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Shown on the timer and in the routine list"
+    },
+    "audio": {
+      "type": "string",
+      "pattern": "^audio/[a-z0-9-]+\\.(m4a|mp3)$",
+      "description": "Path to the spoken clip, for example audio/plank.m4a"
+    },
+    "say": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "The phrase to speak when generating the clip. Defaults to name"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Text shown on the exercise's page"
+    },
+    "duration": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3600,
+      "description": "Default seconds, used when a routine doesn't set one"
+    },
+    "figure": {
+      "$ref": "#/$defs/figure"
+    }
+  },
+  "$defs": {
+    "joint": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 200
+        },
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 200
+        },
+        {
+          "type": "number",
+          "minimum": -100,
+          "maximum": 100
+        }
+      ],
+      "description": "[x, y, z] on the 200 by 200 canvas. The floor is at y = 192. z is depth"
+    },
+    "pose": {
+      "type": "object",
+      "required": [
+        "head",
+        "sh",
+        "hip",
+        "kn",
+        "an"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "head": {
+          "$ref": "#/$defs/joint",
+          "description": "The head circle. Its centre is the joint"
+        },
+        "sh": {
+          "$ref": "#/$defs/joint",
+          "description": "The shoulder, at the top of the spine. Arms start here unless sh1 or sh2 are given"
+        },
+        "sh1": {
+          "$ref": "#/$defs/joint",
+          "description": "The shoulder point for the first arm. Optional. A shoulder line joins sh1 and sh2"
+        },
+        "sh2": {
+          "$ref": "#/$defs/joint",
+          "description": "The shoulder point for the second arm. Optional. A shoulder line joins sh1 and sh2"
+        },
+        "sc": {
+          "$ref": "#/$defs/joint",
+          "description": "The spine control point. Optional. Curves the spine from sh to hip, so it can arch or round"
+        },
+        "nk": {
+          "$ref": "#/$defs/joint",
+          "description": "The neck point, at the bottom of the head. Optional. Draws a neck from sh to nk"
+        },
+        "hm": {
+          "$ref": "#/$defs/joint",
+          "description": "The head mark. Optional. A thin line through the head, pointing toward hm"
+        },
+        "hip": {
+          "$ref": "#/$defs/joint",
+          "description": "The hip. Also drawn as the small pink dot. Keeps the base viewing angle"
+        },
+        "el": {
+          "$ref": "#/$defs/joint",
+          "description": "The elbow of the first arm"
+        },
+        "wr": {
+          "$ref": "#/$defs/joint",
+          "description": "The wrist of the first arm. Optional. Lets the hand bend without tilting the forearm"
+        },
+        "ha": {
+          "$ref": "#/$defs/joint",
+          "description": "The hand of the first arm"
+        },
+        "el2": {
+          "$ref": "#/$defs/joint",
+          "description": "The elbow of the second arm"
+        },
+        "wr2": {
+          "$ref": "#/$defs/joint",
+          "description": "The wrist of the second arm. Optional"
+        },
+        "ha2": {
+          "$ref": "#/$defs/joint",
+          "description": "The hand of the second arm"
+        },
+        "kn": {
+          "$ref": "#/$defs/joint",
+          "description": "The knee of the first leg"
+        },
+        "an": {
+          "$ref": "#/$defs/joint",
+          "description": "The ankle of the first leg. For a standing or seated pose, y should be 192 (the floor)"
+        },
+        "kn2": {
+          "$ref": "#/$defs/joint",
+          "description": "The knee of the second leg"
+        },
+        "an2": {
+          "$ref": "#/$defs/joint",
+          "description": "The ankle of the second leg. For a standing or seated pose, y should be 192 (the floor)"
+        }
+      }
+    },
+    "angle": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180,
+      "description": "Degrees"
+    },
+    "figure": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Either a and b, for a back-and-forth movement, or path, for a loop through several poses",
+      "properties": {
+        "a": {
+          "$ref": "#/$defs/pose"
+        },
+        "b": {
+          "$ref": "#/$defs/pose"
+        },
+        "path": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/pose"
+          }
+        },
+        "turn": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/angle"
+          }
+        },
+        "yawOffset": {
+          "$ref": "#/$defs/angle"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "required": [
+            "path"
+          ]
+        }
+      ]
+    }
+  }
+}
