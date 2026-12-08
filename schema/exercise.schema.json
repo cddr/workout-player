@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/cddr/workout-player/schema/exercise.schema.json",
+  "title": "Exercise",
+  "description": "One exercise: its name, its spoken clip and its stick figure. See docs/exercise-format.md.",
+  "type": "object",
+  "required": [
+    "name",
+    "audio"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Shown on the timer and in the routine list"
+    },
+    "audio": {
+      "type": "string",
+      "pattern": "^audio/[a-z0-9-]+\\.(m4a|mp3)$",
+      "description": "Path to the spoken clip, for example audio/plank.m4a"
+    },
+    "say": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "The phrase to speak when generating the clip. Defaults to name"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Text shown on the exercise's page"
+    },
+    "duration": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3600,
+      "description": "Default seconds, used when a routine doesn't set one"
+    },
+    "figure": {
+      "$ref": "#/$defs/figure"
+    }
+  },
+  "$defs": {
+    "joint": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 200
+        },
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 200
+        },
+        {
+          "type": "number",
+          "minimum": -100,
+          "maximum": 100
+        }
+      ],
+      "description": "[x, y, z] on the 200 by 200 canvas. The floor is at y = 192. z is depth"
+    },
+    "pose": {
+      "type": "object",
+      "required": [
+        "head",
+        "sh",
+        "hip",
+        "kn",
+        "an"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "head": {
+          "$ref": "#/$defs/joint"
+        },
+        "sh": {
+          "$ref": "#/$defs/joint"
+        },
+        "sh1": {
+          "$ref": "#/$defs/joint"
+        },
+        "sh2": {
+          "$ref": "#/$defs/joint"
+        },
+        "sc": {
+          "$ref": "#/$defs/joint"
+        },
+        "nk": {
+          "$ref": "#/$defs/joint"
+        },
+        "hm": {
+          "$ref": "#/$defs/joint"
+        },
+        "hip": {
+          "$ref": "#/$defs/joint"
+        },
+        "el": {
+          "$ref": "#/$defs/joint"
+        },
+        "wr": {
+          "$ref": "#/$defs/joint"
+        },
+        "ha": {
+          "$ref": "#/$defs/joint"
+        },
+        "el2": {
+          "$ref": "#/$defs/joint"
+        },
+        "wr2": {
+          "$ref": "#/$defs/joint"
+        },
+        "ha2": {
+          "$ref": "#/$defs/joint"
+        },
+        "kn": {
+          "$ref": "#/$defs/joint"
+        },
+        "an": {
+          "$ref": "#/$defs/joint"
+        },
+        "kn2": {
+          "$ref": "#/$defs/joint"
+        },
+        "an2": {
+          "$ref": "#/$defs/joint"
+        }
+      }
+    },
+    "angle": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180,
+      "description": "Degrees"
+    },
+    "figure": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Either a and b, for a back-and-forth movement, or path, for a loop through several poses",
+      "properties": {
+        "a": {
+          "$ref": "#/$defs/pose"
+        },
+        "b": {
+          "$ref": "#/$defs/pose"
+        },
+        "path": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/pose"
+          }
+        },
+        "turn": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/angle"
+          }
+        },
+        "yawOffset": {
+          "$ref": "#/$defs/angle"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "required": [
+            "path"
+          ]
+        }
+      ]
+    }
+  }
+}
