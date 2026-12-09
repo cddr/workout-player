@@ -57,14 +57,15 @@ A figure is a set of poses. The timer moves from one pose to the next.
 
 | Key | Type | Notes |
 | --- | --- | --- |
-| `a` | pose | The first pose. Also used for the thumbnail, so it should show the exercise clearly |
-| `b` | pose | The second pose. Used with `a` for a back-and-forth movement |
-| `path` | list of poses | A loop through several poses, joined by a smooth curve. Use instead of `a` and `b` |
+| `a` | pose | The first pose of a back-and-forth movement. Use with `b`, and not with `path` |
+| `b` | pose | The second pose. Used with `a` for a back-and-forth movement, and not with `path` |
+| `path` | list of poses | A loop through several poses, joined by a smooth curve. Use alone, without `a` or `b` |
 | `turn` | list of degrees | A view turn for each pose, in the same order as `path` (or `[a, b]`). Use for a twist or a head tilt that needs a different angle |
 | `yawOffset` | degrees | A fixed turn for the whole exercise. Applied on top of the sway |
 
-A figure needs either `a` and `b`, or `path`. If `path` is given, it's used and
-`a` and `b` are ignored, except that `a` is still used for the thumbnail.
+A figure is either `a` and `b`, or `path`, never both. The thumbnail is the figure's first
+pose: `a` for a back-and-forth movement, or the first item in `path`. It should show the
+exercise clearly.
 
 Turns are in degrees in the file. The loader converts them to radians.
 

@@ -160,7 +160,7 @@
     "figure": {
       "type": "object",
       "additionalProperties": false,
-      "description": "Either a and b, for a back-and-forth movement, or path, for a loop through several poses",
+      "description": "Either a and b, for a back-and-forth movement, or path, for a loop through several poses. Not both",
       "properties": {
         "a": {
           "$ref": "#/$defs/pose"
@@ -186,19 +186,33 @@
           "$ref": "#/$defs/angle"
         }
       },
-      "anyOf": [
-        {
-          "required": [
-            "a",
-            "b"
-          ]
-        },
-        {
-          "required": [
-            "path"
+      "if": {
+        "required": [
+          "path"
+        ]
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "a"
+              ]
+            },
+            {
+              "required": [
+                "b"
+              ]
+            }
           ]
         }
-      ]
+      },
+      "else": {
+        "required": [
+          "a",
+          "b"
+        ]
+      }
     }
   }
 }
