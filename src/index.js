@@ -5,4 +5,3 @@ export { createTimer, buildSegments } from "./timer.js";
 export { figureFrame, figureParts, figureMarkup, viewYaw } from "./figure.js";
 export { createLoader } from "./loader.js";
 export { cuePaths } from "./content.js";
-export { character, retarget } from "./character.js";

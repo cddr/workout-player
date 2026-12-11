@@ -33,8 +33,6 @@ timer.start();
 - **`figureFrame(figure, elapsedMs, now)`** works out the pose for a moment in time.
   **`figureParts(pose, yaw)`** and **`figureMarkup(pose, yaw)`** draw it as SVG.
 - **`cuePaths`** gives the content paths for the spoken cues.
-- **`character`** holds the body's bone lengths. **`retarget(pose, options?)`** fits an exercise's
-  pose to that body, keeping each bone's direction and grounding the lowest contact.
 
 TypeScript declarations are included (`src/index.d.ts`), so editors and TypeScript projects get
 types for all of the above without a separate `@types` package.
