@@ -1,0 +1,848 @@
+{
+ "ab": {
+  "figure": {
+   "a": {
+    "head": [
+     100,
+     40,
+     0
+    ],
+    "nk": [
+     100,
+     52,
+     0
+    ],
+    "sh": [
+     100,
+     60,
+     5
+    ],
+    "sc": [
+     98,
+     85,
+     2
+    ],
+    "hip": [
+     100,
+     110,
+     0
+    ],
+    "sh1": [
+     92,
+     60,
+     0
+    ],
+    "sh2": [
+     108,
+     60,
+     0
+    ],
+    "el": [
+     90,
+     80,
+     4
+    ],
+    "ha": [
+     88,
+     100,
+     6
+    ],
+    "el2": [
+     110,
+     80,
+     -4
+    ],
+    "wr2": [
+     112,
+     95,
+     0
+    ],
+    "ha2": [
+     114,
+     100,
+     2
+    ],
+    "kn": [
+     90,
+     150,
+     3
+    ],
+    "an": [
+     95,
+     192,
+     0
+    ],
+    "kn2": [
+     112,
+     150,
+     -3
+    ],
+    "an2": [
+     108,
+     192,
+     0
+    ]
+   },
+   "b": {
+    "head": [
+     100,
+     40,
+     0
+    ],
+    "nk": [
+     100,
+     52,
+     0
+    ],
+    "sh": [
+     100,
+     60,
+     5
+    ],
+    "sc": [
+     98,
+     85,
+     2
+    ],
+    "hip": [
+     100,
+     110,
+     0
+    ],
+    "sh1": [
+     92,
+     60,
+     0
+    ],
+    "sh2": [
+     108,
+     60,
+     0
+    ],
+    "el": [
+     90,
+     80,
+     4
+    ],
+    "ha": [
+     108,
+     100,
+     6
+    ],
+    "el2": [
+     110,
+     80,
+     -4
+    ],
+    "wr2": [
+     112,
+     95,
+     0
+    ],
+    "ha2": [
+     94,
+     100,
+     2
+    ],
+    "kn": [
+     110,
+     150,
+     3
+    ],
+    "an": [
+     95,
+     192,
+     0
+    ],
+    "kn2": [
+     112,
+     150,
+     -3
+    ],
+    "an2": [
+     108,
+     192,
+     0
+    ]
+   }
+  },
+  "samples": [
+   {
+    "t": 0,
+    "now": 0,
+    "markup": "<svg viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"currentColor\"\n      stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"10\" y1=\"192\" x2=\"190\" y2=\"192\" stroke-width=\"3\" opacity=\"0.3\"/><circle cx=\"100\" cy=\"40\" r=\"11.0\" stroke-opacity=\"0.68\"/><polyline points=\"102.1130913087035,60 100,52\" stroke-opacity=\"0.70\"/><path d=\"M102.1130913087035,60 Q99.0326209494081,85 100,110\" stroke-opacity=\"0.70\"/><circle cx=\"100\" cy=\"110\" r=\"5.5\" style=\"fill:var(--accent);stroke:none\"/><polyline points=\"92.7495377037068,60 107.2504622962932,60\" stroke-opacity=\"0.68\"/><polyline points=\"100,110 92.2047769148556,150 95.46846106481675,192\" stroke-opacity=\"0.71\"/><polyline points=\"100,110 109.6078386592177,150 107.2504622962932,192\" stroke-opacity=\"0.63\"/><polyline points=\"92.7495377037068,60 92.6273951765963,80 91.6600161260044,100\" stroke-opacity=\"0.75\"/><polyline points=\"107.2504622962932,60 107.3726048234037,80 110.8756934444398,95 113.5335455419945,100\" stroke-opacity=\"0.62\"/></svg>"
+   },
+   {
+    "t": 700,
+    "now": 1500,
+    "markup": "<svg viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"currentColor\"\n      stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"10\" y1=\"192\" x2=\"190\" y2=\"192\" stroke-width=\"3\" opacity=\"0.3\"/><circle cx=\"100\" cy=\"40\" r=\"11.0\" stroke-opacity=\"0.68\"/><polyline points=\"102.86244112262258,60 100,52\" stroke-opacity=\"0.70\"/><path d=\"M102.86244112262258,60 Q99.50515056465672,85 100,110\" stroke-opacity=\"0.70\"/><circle cx=\"100\" cy=\"110\" r=\"5.5\" style=\"fill:var(--accent);stroke:none\"/><polyline points=\"93.44069646243071,60 106.55930353756929,60\" stroke-opacity=\"0.68\"/><polyline points=\"100,110 103.83955552123764,150 95.90043528901919,192\" stroke-opacity=\"0.69\"/><polyline points=\"100,110 108.1214906327804,150 106.55930353756929,192\" stroke-opacity=\"0.62\"/><polyline points=\"93.44069646243071,60 94.09082347613645,80 103.91719431041888,100\" stroke-opacity=\"0.74\"/><polyline points=\"106.55930353756929,60 105.90917652386355,80 109.83895530635394,95 102.30253737016959,100\" stroke-opacity=\"0.62\"/></svg>"
+   },
+   {
+    "t": 1900,
+    "now": 4200,
+    "markup": "<svg viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"currentColor\"\n      stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"10\" y1=\"192\" x2=\"190\" y2=\"192\" stroke-width=\"3\" opacity=\"0.3\"/><circle cx=\"100\" cy=\"40\" r=\"11.0\" stroke-opacity=\"0.68\"/><polyline points=\"102.29964239493088,60 100,52\" stroke-opacity=\"0.70\"/><path d=\"M102.29964239493088,60 Q99.14394502973103,85 100,110\" stroke-opacity=\"0.70\"/><circle cx=\"100\" cy=\"110\" r=\"5.5\" style=\"fill:var(--accent);stroke:none\"/><polyline points=\"92.89635228703467,60 107.10364771296533,60\" stroke-opacity=\"0.68\"/><polyline points=\"100,110 99.08158628969055,150 95.56022017939667,192\" stroke-opacity=\"0.70\"/><polyline points=\"100,110 109.27568613248947,150 107.10364771296533,192\" stroke-opacity=\"0.63\"/><polyline points=\"92.89635228703467,60 92.96015427473803,80 98.68545979840773,100\" stroke-opacity=\"0.74\"/><polyline points=\"107.10364771296533,60 107.03984572526197,80 110.655471569448,95 106.769879961723,100\" stroke-opacity=\"0.62\"/></svg>"
+   },
+   {
+    "t": 3100,
+    "now": 9000,
+    "markup": "<svg viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"currentColor\"\n      stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"10\" y1=\"192\" x2=\"190\" y2=\"192\" stroke-width=\"3\" opacity=\"0.3\"/><circle cx=\"100\" cy=\"40\" r=\"11.0\" stroke-opacity=\"0.68\"/><polyline points=\"102.1130913087035,60 100,52\" stroke-opacity=\"0.70\"/><path d=\"M102.1130913087035,60 Q99.0326209494081,85 100,110\" stroke-opacity=\"0.70\"/><circle cx=\"100\" cy=\"110\" r=\"5.5\" style=\"fill:var(--accent);stroke:none\"/><polyline points=\"92.7495377037068,60 107.2504622962932,60\" stroke-opacity=\"0.68\"/><polyline points=\"100,110 103.61355194532015,150 95.46846106481675,192\" stroke-opacity=\"0.69\"/><polyline points=\"100,110 109.6078386592177,150 107.2504622962932,192\" stroke-opacity=\"0.63\"/><polyline points=\"92.7495377037068,60 92.6273951765963,80 103.06879115646895,100\" stroke-opacity=\"0.73\"/><polyline points=\"107.2504622962932,60 107.3726048234037,80 110.8756934444398,95 102.12477051152996,100\" stroke-opacity=\"0.63\"/></svg>"
+   },
+   {
+    "t": 5500,
+    "now": 12345,
+    "markup": "<svg viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"currentColor\"\n      stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"10\" y1=\"192\" x2=\"190\" y2=\"192\" stroke-width=\"3\" opacity=\"0.3\"/><circle cx=\"100\" cy=\"40\" r=\"11.0\" stroke-opacity=\"0.68\"/><polyline points=\"102.74298124418954,60 100,52\" stroke-opacity=\"0.70\"/><path d=\"M102.74298124418954,60 Q99.42501767934972,85 100,110\" stroke-opacity=\"0.70\"/><circle cx=\"100\" cy=\"110\" r=\"5.5\" style=\"fill:var(--accent);stroke:none\"/><polyline points=\"93.31130072669562,60 106.68869927330438,60\" stroke-opacity=\"0.68\"/><polyline points=\"100,110 103.80974219513192,150 95.81956295418476,192\" stroke-opacity=\"0.69\"/><polyline points=\"100,110 108.38726016344286,150 106.68869927330438,192\" stroke-opacity=\"0.63\"/><polyline points=\"93.31130072669562,60 93.83351090372115,80 103.78335612331955,100\" stroke-opacity=\"0.74\"/><polyline points=\"106.68869927330438,60 106.16648909627885,80 110.03304890995658,95 102.27758868570982,100\" stroke-opacity=\"0.62\"/></svg>"
+   }
+  ]
+ },
+ "abTurn": {
+  "figure": {
+   "a": {
+    "head": [
+     100,
+     40,
+     0
+    ],
+    "nk": [
+     100,
+     52,
+     0
+    ],
+    "sh": [
+     100,
+     60,
+     5
+    ],
+    "sc": [
+     98,
+     85,
+     2
+    ],
+    "hip": [
+     100,
+     110,
+     0
+    ],
+    "sh1": [
+     92,
+     60,
+     0
+    ],
+    "sh2": [
+     108,
+     60,
+     0
+    ],
+    "el": [
+     90,
+     80,
+     4
+    ],
+    "ha": [
+     88,
+     100,
+     6
+    ],
+    "el2": [
+     110,
+     80,
+     -4
+    ],
+    "wr2": [
+     112,
+     95,
+     0
+    ],
+    "ha2": [
+     114,
+     100,
+     2
+    ],
+    "kn": [
+     90,
+     150,
+     3
+    ],
+    "an": [
+     95,
+     192,
+     0
+    ],
+    "kn2": [
+     112,
+     150,
+     -3
+    ],
+    "an2": [
+     108,
+     192,
+     0
+    ]
+   },
+   "b": {
+    "head": [
+     100,
+     40,
+     0
+    ],
+    "nk": [
+     100,
+     52,
+     0
+    ],
+    "sh": [
+     100,
+     60,
+     5
+    ],
+    "sc": [
+     98,
+     85,
+     2
+    ],
+    "hip": [
+     100,
+     110,
+     0
+    ],
+    "sh1": [
+     92,
+     60,
+     0
+    ],
+    "sh2": [
+     108,
+     60,
+     0
+    ],
+    "el": [
+     90,
+     80,
+     4
+    ],
+    "ha": [
+     108,
+     100,
+     6
+    ],
+    "el2": [
+     110,
+     80,
+     -4
+    ],
+    "wr2": [
+     112,
+     95,
+     0
+    ],
+    "ha2": [
+     94,
+     100,
+     2
+    ],
+    "kn": [
+     110,
+     150,
+     3
+    ],
+    "an": [
+     95,
+     192,
+     0
+    ],
+    "kn2": [
+     112,
+     150,
+     -3
+    ],
+    "an2": [
+     108,
+     192,
+     0
+    ]
+   },
+   "turn": [
+    0,
+    0.6
+   ],
+   "yawOffset": 0.1
+  },
+  "samples": [
+   {
+    "t": 0,
+    "now": 0,
+    "markup": "<svg viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"currentColor\"\n      stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"10\" y1=\"192\" x2=\"190\" y2=\"192\" stroke-width=\"3\" opacity=\"0.3\"/><circle cx=\"100\" cy=\"40\" r=\"11.0\" stroke-opacity=\"0.68\"/><polyline points=\"102.55493366834025,60 100,52\" stroke-opacity=\"0.70\"/><path d=\"M102.55493366834025,60 Q99.30279627109918,85 100,110\" stroke-opacity=\"0.70\"/><circle cx=\"100\" cy=\"110\" r=\"5.5\" style=\"fill:var(--accent);stroke:none\"/><polyline points=\"93.12329121505233,60 106.87670878494767,60\" stroke-opacity=\"0.68\"/><polyline points=\"100,110 92.93707421981955,150 95.70205700940771,192\" stroke-opacity=\"0.71\"/><polyline points=\"100,110 108.78210297641736,150 106.87670878494767,192\" stroke-opacity=\"0.63\"/><polyline points=\"93.12329121505233,60 93.4480609534876,80 92.7508572245868,100\" stroke-opacity=\"0.76\"/><polyline points=\"106.87670878494767,60 106.5519390465124,80 110.31506317742151,95 113.05621384099453,100\" stroke-opacity=\"0.61\"/></svg>"
+   },
+   {
+    "t": 700,
+    "now": 1500,
+    "markup": "<svg viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"currentColor\"\n      stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"10\" y1=\"192\" x2=\"190\" y2=\"192\" stroke-width=\"3\" opacity=\"0.3\"/><circle cx=\"100\" cy=\"40\" r=\"11.0\" stroke-opacity=\"0.68\"/><polyline points=\"104.42660313436708,60 100,52\" stroke-opacity=\"0.69\"/><path d=\"M104.42660313436708,60 Q100.84067913057739,85 100,110\" stroke-opacity=\"0.69\"/><circle cx=\"100\" cy=\"110\" r=\"5.5\" style=\"fill:var(--accent);stroke:none\"/><polyline points=\"96.28015150732219,60 103.71984849267781,60\" stroke-opacity=\"0.68\"/><polyline points=\"100,110 103.9180138399407,150 96.20668331396908,192\" stroke-opacity=\"0.69\"/><polyline points=\"100,110 107.14951141143347,150 106.06930669764947,192\" stroke-opacity=\"0.62\"/><polyline points=\"96.28015150732219,60 98.89147189164642,80 105.58542118157222,100\" stroke-opacity=\"0.75\"/><polyline points=\"103.71984849267781,60 101.10852810835358,80 105.57977273901672,95 102.42710595658458,100\" stroke-opacity=\"0.60\"/></svg>"
+   },
+   {
+    "t": 1900,
+    "now": 4200,
+    "markup": "<svg viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"currentColor\"\n      stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"10\" y1=\"192\" x2=\"190\" y2=\"192\" stroke-width=\"3\" opacity=\"0.3\"/><circle cx=\"100\" cy=\"40\" r=\"11.0\" stroke-opacity=\"0.68\"/><polyline points=\"103.58771717803586,60 100,52\" stroke-opacity=\"0.69\"/><path d=\"M103.58771717803586,60 Q100.04205935100227,85 100,110\" stroke-opacity=\"0.69\"/><circle cx=\"100\" cy=\"110\" r=\"5.5\" style=\"fill:var(--accent);stroke:none\"/><polyline points=\"94.42788991915168,60 105.57211008084832,60\" stroke-opacity=\"0.68\"/><polyline points=\"100,110 99.4709575178226,150 95.81198174293421,192\" stroke-opacity=\"0.70\"/><polyline points=\"100,110 108.41240852680394,150 106.70082921130528,192\" stroke-opacity=\"0.63\"/><polyline points=\"94.42788991915168,60 95.90503614136829,80 101.10952283051685,100\" stroke-opacity=\"0.76\"/><polyline points=\"105.57211008084832,60 104.09496385863171,80 108.35816512127249,95 106.02385217455263,100\" stroke-opacity=\"0.60\"/></svg>"
+   },
+   {
+    "t": 3100,
+    "now": 9000,
+    "markup": "<svg viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"currentColor\"\n      stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"10\" y1=\"192\" x2=\"190\" y2=\"192\" stroke-width=\"3\" opacity=\"0.3\"/><circle cx=\"100\" cy=\"40\" r=\"11.0\" stroke-opacity=\"0.68\"/><polyline points=\"103.95969491652319,60 100,52\" stroke-opacity=\"0.69\"/><path d=\"M103.95969491652319,60 Q100.3626774970345,85 100,110\" stroke-opacity=\"0.69\"/><circle cx=\"100\" cy=\"110\" r=\"5.5\" style=\"fill:var(--accent);stroke:none\"/><polyline points=\"95.11519812170087,60 104.88480187829913,60\" stroke-opacity=\"0.68\"/><polyline points=\"100,110 103.75773920246449,150 95.70205700940771,192\" stroke-opacity=\"0.69\"/><polyline points=\"100,110 108.78210297641736,150 106.87670878494767,192\" stroke-opacity=\"0.63\"/><polyline points=\"95.11519812170087,60 97.06175358534462,80 105.11078312732351,100\" stroke-opacity=\"0.75\"/><polyline points=\"104.88480187829913,60 102.93824641465538,80 107.32720281744871,95 102.44592920868837,100\" stroke-opacity=\"0.60\"/></svg>"
+   },
+   {
+    "t": 5500,
+    "now": 12345,
+    "markup": "<svg viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"currentColor\"\n      stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"10\" y1=\"192\" x2=\"190\" y2=\"192\" stroke-width=\"3\" opacity=\"0.3\"/><circle cx=\"100\" cy=\"40\" r=\"11.0\" stroke-opacity=\"0.68\"/><polyline points=\"104.35768942634319,60 100,52\" stroke-opacity=\"0.69\"/><path d=\"M104.35768942634319,60 Q100.76241943003573,85 100,110\" stroke-opacity=\"0.69\"/><circle cx=\"100\" cy=\"110\" r=\"5.5\" style=\"fill:var(--accent);stroke:none\"/><polyline points=\"96.07737463799383,60 103.92262536200617,60\" stroke-opacity=\"0.68\"/><polyline points=\"100,110 103.89936711050474,150 96.11428891613689,192\" stroke-opacity=\"0.69\"/><polyline points=\"100,110 107.43773155530621,150 106.217137734181,192\" stroke-opacity=\"0.62\"/><polyline points=\"96.07737463799383,60 98.58286983856682,80 105.51763365922199,100\" stroke-opacity=\"0.75\"/><polyline points=\"103.92262536200617,60 101.41713016143318,80 105.88393804300927,95 102.43532576342865,100\" stroke-opacity=\"0.60\"/></svg>"
+   }
+  ]
+ },
+ "path5": {
+  "figure": {
+   "path": [
+    {
+     "head": [
+      100,
+      40,
+      0
+     ],
+     "nk": [
+      100,
+      52,
+      0
+     ],
+     "sh": [
+      100,
+      60,
+      5
+     ],
+     "sc": [
+      98,
+      85,
+      2
+     ],
+     "hip": [
+      100,
+      110,
+      0
+     ],
+     "sh1": [
+      92,
+      60,
+      0
+     ],
+     "sh2": [
+      108,
+      60,
+      0
+     ],
+     "el": [
+      90,
+      80,
+      4
+     ],
+     "ha": [
+      88,
+      100,
+      6
+     ],
+     "el2": [
+      110,
+      80,
+      -4
+     ],
+     "wr2": [
+      112,
+      95,
+      0
+     ],
+     "ha2": [
+      114,
+      100,
+      2
+     ],
+     "kn": [
+      90,
+      150,
+      3
+     ],
+     "an": [
+      95,
+      192,
+      0
+     ],
+     "kn2": [
+      112,
+      150,
+      -3
+     ],
+     "an2": [
+      108,
+      192,
+      0
+     ]
+    },
+    {
+     "head": [
+      100,
+      40,
+      0
+     ],
+     "nk": [
+      100,
+      52,
+      0
+     ],
+     "sh": [
+      100,
+      60,
+      5
+     ],
+     "sc": [
+      98,
+      85,
+      2
+     ],
+     "hip": [
+      100,
+      110,
+      0
+     ],
+     "sh1": [
+      92,
+      60,
+      0
+     ],
+     "sh2": [
+      108,
+      60,
+      0
+     ],
+     "el": [
+      90,
+      80,
+      4
+     ],
+     "ha": [
+      98,
+      100,
+      6
+     ],
+     "el2": [
+      110,
+      80,
+      -4
+     ],
+     "wr2": [
+      112,
+      95,
+      0
+     ],
+     "ha2": [
+      104,
+      100,
+      2
+     ],
+     "kn": [
+      100,
+      150,
+      3
+     ],
+     "an": [
+      95,
+      192,
+      0
+     ],
+     "kn2": [
+      112,
+      150,
+      -3
+     ],
+     "an2": [
+      108,
+      192,
+      0
+     ]
+    },
+    {
+     "head": [
+      100,
+      40,
+      0
+     ],
+     "nk": [
+      100,
+      52,
+      0
+     ],
+     "sh": [
+      100,
+      60,
+      5
+     ],
+     "sc": [
+      98,
+      85,
+      2
+     ],
+     "hip": [
+      100,
+      110,
+      0
+     ],
+     "sh1": [
+      92,
+      60,
+      0
+     ],
+     "sh2": [
+      108,
+      60,
+      0
+     ],
+     "el": [
+      90,
+      80,
+      4
+     ],
+     "ha": [
+      113,
+      100,
+      6
+     ],
+     "el2": [
+      110,
+      80,
+      -4
+     ],
+     "wr2": [
+      112,
+      95,
+      0
+     ],
+     "ha2": [
+      89,
+      100,
+      2
+     ],
+     "kn": [
+      115,
+      150,
+      3
+     ],
+     "an": [
+      95,
+      192,
+      0
+     ],
+     "kn2": [
+      112,
+      150,
+      -3
+     ],
+     "an2": [
+      108,
+      192,
+      0
+     ]
+    },
+    {
+     "head": [
+      100,
+      40,
+      0
+     ],
+     "nk": [
+      100,
+      52,
+      0
+     ],
+     "sh": [
+      100,
+      60,
+      5
+     ],
+     "sc": [
+      98,
+      85,
+      2
+     ],
+     "hip": [
+      100,
+      110,
+      0
+     ],
+     "sh1": [
+      92,
+      60,
+      0
+     ],
+     "sh2": [
+      108,
+      60,
+      0
+     ],
+     "el": [
+      90,
+      80,
+      4
+     ],
+     "ha": [
+      100,
+      100,
+      6
+     ],
+     "el2": [
+      110,
+      80,
+      -4
+     ],
+     "wr2": [
+      112,
+      95,
+      0
+     ],
+     "ha2": [
+      102,
+      100,
+      2
+     ],
+     "kn": [
+      102,
+      150,
+      3
+     ],
+     "an": [
+      95,
+      192,
+      0
+     ],
+     "kn2": [
+      112,
+      150,
+      -3
+     ],
+     "an2": [
+      108,
+      192,
+      0
+     ]
+    },
+    {
+     "head": [
+      100,
+      40,
+      0
+     ],
+     "nk": [
+      100,
+      52,
+      0
+     ],
+     "sh": [
+      100,
+      60,
+      5
+     ],
+     "sc": [
+      98,
+      85,
+      2
+     ],
+     "hip": [
+      100,
+      110,
+      0
+     ],
+     "sh1": [
+      92,
+      60,
+      0
+     ],
+     "sh2": [
+      108,
+      60,
+      0
+     ],
+     "el": [
+      90,
+      80,
+      4
+     ],
+     "ha": [
+      92,
+      100,
+      6
+     ],
+     "el2": [
+      110,
+      80,
+      -4
+     ],
+     "wr2": [
+      112,
+      95,
+      0
+     ],
+     "ha2": [
+      110,
+      100,
+      2
+     ],
+     "kn": [
+      94,
+      150,
+      3
+     ],
+     "an": [
+      95,
+      192,
+      0
+     ],
+     "kn2": [
+      112,
+      150,
+      -3
+     ],
+     "an2": [
+      108,
+      192,
+      0
+     ]
+    }
+   ],
+   "turn": [
+    0,
+    0.2,
+    0.5,
+    0.2,
+    0
+   ],
+   "loop": 6
+  },
+  "samples": [
+   {
+    "t": 0,
+    "now": 0,
+    "markup": "<svg viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"currentColor\"\n      stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"10\" y1=\"192\" x2=\"190\" y2=\"192\" stroke-width=\"3\" opacity=\"0.3\"/><circle cx=\"100\" cy=\"40\" r=\"11.0\" stroke-opacity=\"0.68\"/><polyline points=\"102.1130913087035,60 100,52\" stroke-opacity=\"0.70\"/><path d=\"M102.1130913087035,60 Q99.0326209494081,85 100,110\" stroke-opacity=\"0.70\"/><circle cx=\"100\" cy=\"110\" r=\"5.5\" style=\"fill:var(--accent);stroke:none\"/><polyline points=\"92.7495377037068,60 107.2504622962932,60\" stroke-opacity=\"0.68\"/><polyline points=\"100,110 92.2047769148556,150 95.46846106481675,192\" stroke-opacity=\"0.71\"/><polyline points=\"100,110 109.6078386592177,150 107.2504622962932,192\" stroke-opacity=\"0.63\"/><polyline points=\"92.7495377037068,60 92.6273951765963,80 91.6600161260044,100\" stroke-opacity=\"0.75\"/><polyline points=\"107.2504622962932,60 107.3726048234037,80 110.8756934444398,95 113.5335455419945,100\" stroke-opacity=\"0.62\"/></svg>"
+   },
+   {
+    "t": 700,
+    "now": 1500,
+    "markup": "<svg viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"currentColor\"\n      stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"10\" y1=\"192\" x2=\"190\" y2=\"192\" stroke-width=\"3\" opacity=\"0.3\"/><circle cx=\"100\" cy=\"40\" r=\"11.0\" stroke-opacity=\"0.68\"/><polyline points=\"103.25532845347557,60 100,52\" stroke-opacity=\"0.70\"/><path d=\"M103.25532845347557,60 Q99.78408860676272,85 100,110\" stroke-opacity=\"0.70\"/><circle cx=\"100\" cy=\"110\" r=\"5.5\" style=\"fill:var(--accent);stroke:none\"/><polyline points=\"93.92782890148999,60 106.07217109851001,60\" stroke-opacity=\"0.68\"/><polyline points=\"100,110 97.42929151668824,150 95.90043528901919,192\" stroke-opacity=\"0.71\"/><polyline points=\"100,110 108.1214906327804,150 106.55930353756929,192\" stroke-opacity=\"0.62\"/><polyline points=\"93.92782890148999,60 95.01404888964295,80 98.41864315898297,100\" stroke-opacity=\"0.76\"/><polyline points=\"106.07217109851001,60 104.98595111035705,80 109.10825664776502,95 108.30792514120544,100\" stroke-opacity=\"0.60\"/></svg>"
+   },
+   {
+    "t": 1900,
+    "now": 4200,
+    "markup": "<svg viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"currentColor\"\n      stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"10\" y1=\"192\" x2=\"190\" y2=\"192\" stroke-width=\"3\" opacity=\"0.3\"/><circle cx=\"100\" cy=\"40\" r=\"11.0\" stroke-opacity=\"0.68\"/><polyline points=\"103.88657231995204,60 100,52\" stroke-opacity=\"0.69\"/><path d=\"M103.88657231995204,60 Q100.296404426437,85 100,110\" stroke-opacity=\"0.69\"/><circle cx=\"100\" cy=\"110\" r=\"5.5\" style=\"fill:var(--accent);stroke:none\"/><polyline points=\"94.96710199382468,60 105.03289800617532,60\" stroke-opacity=\"0.68\"/><polyline points=\"100,110 110.6871363629629,150 95.56022017939667,192\" stroke-opacity=\"0.68\"/><polyline points=\"100,110 109.27568613248947,150 107.10364771296533,192\" stroke-opacity=\"0.63\"/><polyline points=\"94.96710199382468,60 96.81813534824249,80 109.99987272343235,100\" stroke-opacity=\"0.72\"/><polyline points=\"105.03289800617532,60 103.18186465175751,80 107.54934700926297,95 97.47686749003473,100\" stroke-opacity=\"0.62\"/></svg>"
+   },
+   {
+    "t": 3100,
+    "now": 9000,
+    "markup": "<svg viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"currentColor\"\n      stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"10\" y1=\"192\" x2=\"190\" y2=\"192\" stroke-width=\"3\" opacity=\"0.3\"/><circle cx=\"100\" cy=\"40\" r=\"11.0\" stroke-opacity=\"0.68\"/><polyline points=\"103.53279978905954,60 100,52\" stroke-opacity=\"0.69\"/><path d=\"M103.53279978905954,60 Q99.99781355159259,85 100,110\" stroke-opacity=\"0.69\"/><circle cx=\"100\" cy=\"110\" r=\"5.5\" style=\"fill:var(--accent);stroke:none\"/><polyline points=\"94.33877454387503,60 105.66122545612497,60\" stroke-opacity=\"0.68\"/><polyline points=\"100,110 108.95337628831327,150 95.46846106481675,192\" stroke-opacity=\"0.68\"/><polyline points=\"100,110 109.6078386592177,150 107.2504622962932,192\" stroke-opacity=\"0.63\"/><polyline points=\"94.33877454387503,60 95.74970801109141,80 108.82497693762372,100\" stroke-opacity=\"0.73\"/><polyline points=\"105.66122545612497,60 104.25029198890859,80 108.49183818418746,95 98.2428090889028,100\" stroke-opacity=\"0.62\"/></svg>"
+   },
+   {
+    "t": 5500,
+    "now": 12345,
+    "markup": "<svg viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"currentColor\"\n      stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"10\" y1=\"192\" x2=\"190\" y2=\"192\" stroke-width=\"3\" opacity=\"0.3\"/><circle cx=\"100\" cy=\"40\" r=\"11.0\" stroke-opacity=\"0.68\"/><polyline points=\"102.64057322138359,60 100,52\" stroke-opacity=\"0.70\"/><path d=\"M102.64057322138359,60 Q99.35788312536941,85 100,110\" stroke-opacity=\"0.70\"/><circle cx=\"100\" cy=\"110\" r=\"5.5\" style=\"fill:var(--accent);stroke:none\"/><polyline points=\"93.20661534726389,60 106.79338465273611,60\" stroke-opacity=\"0.68\"/><polyline points=\"100,110 93.67924986232993,150 95.81956295418476,192\" stroke-opacity=\"0.71\"/><polyline points=\"100,110 108.38726016344286,150 106.68869927330438,192\" stroke-opacity=\"0.63\"/><polyline points=\"93.20661534726389,60 93.62072776118676,80 93.37911786658944,100\" stroke-opacity=\"0.76\"/><polyline points=\"106.79338465273611,60 106.37927223881324,80 110.19007697910415,95 112.54414545080834,100\" stroke-opacity=\"0.61\"/></svg>"
+   }
+  ]
+ }
+}
