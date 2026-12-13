@@ -60,7 +60,7 @@ A figure is a set of poses. The timer moves from one pose to the next.
 | --- | --- | --- |
 | `a` | pose | The first pose of a back-and-forth movement. Use with `b`, and not with `path` |
 | `b` | pose | The second pose. Used with `a` for a back-and-forth movement, and not with `path` |
-| `path` | list of poses | A loop through several poses, joined by a smooth curve. Use alone, without `a` or `b` |
+| `path` | list of poses | A loop through several poses, joined by a smooth curve. From 2 to 96 poses. Use alone, without `a` or `b` |
 | `turn` | list of degrees | A view turn for each pose, in the same order as `path` (or `[a, b]`). Use for a twist or a head tilt that needs a different angle |
 | `yawOffset` | degrees | A fixed turn for the whole exercise. Applied on top of the sway |
 | `loop` | seconds | Optional. The time for one loop of a `path`, or one back-and-forth cycle of `a` and `b`. Must be more than 0 |
@@ -105,6 +105,7 @@ where it is.
 | `wr2` | Second wrist | Optional |
 | `kn`, `an` | First leg: knee and ankle | `an` should be on the floor (`y = 192`) for a standing or seated pose |
 | `kn2`, `an2` | Second leg: knee and ankle | As above |
+| `to`, `to2` | Toes of the first and second leg | Optional. Draws the foot, from the ankle to the toes. Give them in every pose, or in none |
 
 Limbs are named for one side (`el`, `ha`, `kn`, `an`) and the other side (`el2`,
 `ha2`, `kn2`, `an2`).
@@ -113,9 +114,9 @@ Limbs are named for one side (`el`, `ha`, `kn`, `an`) and the other side (`el2`,
 
 - The spine is a straight line from `sh` to `hip`, or a curve through `sc` if it's given.
 - Each arm is drawn from its shoulder, through the elbow, then `wr` if present, then the hand.
-- The legs are drawn from `hip` through the knee to the ankle.
+- The legs are drawn from `hip` through the knee to the ankle, and on to the toes (`to`, `to2`) if present.
 - The head is drawn at `head`. If `hm` is given, a mark runs through the centre toward `hm`.
-- `hip`, `kn`, `an`, `kn2` and `an2` keep the base viewing angle, even when the upper
+- `hip`, `kn`, `an`, `to`, `kn2`, `an2` and `to2` keep the base viewing angle, even when the upper
   body turns (see `turn`). That's how a twist can show the chest turning while the seat
   stays still.
 

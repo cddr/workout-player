@@ -82,7 +82,7 @@ function lerpPose(a, b, t) {
   return pose;
 }
 
-const lowerBodyJoints = new Set(["hip", "kn", "an", "kn2", "an2"]);
+const lowerBodyJoints = new Set(["hip", "kn", "an", "to", "kn2", "an2", "to2"]);
 
 function projectPose(p, yaw) {
   const { upper, lower } = typeof yaw === "number" ? { upper: yaw, lower: yaw } : yaw;
@@ -125,7 +125,8 @@ export function figureParts(p, yaw = viewYaw) {
     + spine
     + (q.hip ? `<circle cx="${q.hip[0]}" cy="${q.hip[1]}" r="5.5" style="fill:var(--accent);stroke:none"/>` : "")
     + line("sh1", "sh2")
-    + line("hip", "kn", "an") + line("hip", "kn2", "an2")
+    + (q.to ? line("hip", "kn", "an", "to") : line("hip", "kn", "an"))
+    + (q.to2 ? line("hip", "kn2", "an2", "to2") : line("hip", "kn2", "an2"))
     + (q.wr ? line(s1, "el", "wr", "ha") : line(s1, "el", "ha"))
     + (q.wr2 ? line(s2, "el2", "wr2", "ha2") : line(s2, "el2", "ha2"));
 }
