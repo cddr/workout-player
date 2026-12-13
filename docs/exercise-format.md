@@ -63,12 +63,17 @@ A figure is a set of poses. The timer moves from one pose to the next.
 | `path` | list of poses | A loop through several poses, joined by a smooth curve. Use alone, without `a` or `b` |
 | `turn` | list of degrees | A view turn for each pose, in the same order as `path` (or `[a, b]`). Use for a twist or a head tilt that needs a different angle |
 | `yawOffset` | degrees | A fixed turn for the whole exercise. Applied on top of the sway |
+| `loop` | seconds | Optional. The time for one loop of a `path`, or one back-and-forth cycle of `a` and `b`. Must be more than 0 |
 
 A figure is either `a` and `b`, or `path`, never both. The thumbnail is the figure's first
 pose: `a` for a back-and-forth movement, or the first item in `path`. It should show the
 exercise clearly.
 
 Turns are in degrees in the file. The loader converts them to radians.
+
+Without `loop`, a `path` spends 1.2 seconds on each pose and an `a`/`b` cycle takes 2.4
+seconds. With `loop`, the poses of a `path` share the time evenly, and an `a`/`b` cycle takes
+`loop` seconds. The renderer ignores a `loop` that isn't a positive number.
 
 ## Pose (`figure.a`, `figure.b`, and each item in `path`)
 
@@ -129,7 +134,8 @@ Limbs are named for one side (`el`, `ha`, `kn`, `an`) and the other side (`el2`,
   http, not opened as files. A static server such as `python3 -m http.server` will do.
 - **Timing:** a two-pose figure (`a` and `b`) goes back and forth over 2.4 seconds, with an
   ease in and out at each pose. A `path` moves through each pose in 1.2 seconds, along a
-  smooth curve that passes through every pose and loops back to the first.
+  smooth curve that passes through every pose and loops back to the first. `loop` replaces
+  these times.
 - **Camera:** every figure sways gently around a 25° view angle. The sway is about ±11°
   and repeats every 9 seconds.
 - **Depth:** joints nearer the viewer are drawn darker, and farther ones lighter. The head
