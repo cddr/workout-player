@@ -38,6 +38,7 @@ export function createLoader({ contentBase = "", contentHeaders = () => ({}) } =
     for (const ex of exercises) {
       if (ex.figure) {
         ex.figure.yawOffset = ((ex.figure.yawOffset || 0) * Math.PI) / 180;
+        if (Array.isArray(ex.figure.views)) ex.figure.views = ex.figure.views.map((d) => (d * Math.PI) / 180);
         if (ex.figure.turn) ex.figure.turn = ex.figure.turn.map((d) => (d * Math.PI) / 180);
       }
     }

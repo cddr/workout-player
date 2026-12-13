@@ -43,7 +43,19 @@ function pathPose(poses, i, u) {
   return pose;
 }
 
-export function figureFrame(figure, elapsed, now) {
+// The turn for the view being drawn. `views` (one yaw offset per view, the first the main
+// view) replaces `yawOffset`, which stays readable for older figures. An index past the end,
+// or one that isn't a whole number, falls back to the first view.
+function viewOffset(figure, view) {
+  const views = figure.views;
+  if (Array.isArray(views) && views.length > 0) {
+    const v = views[Number.isInteger(view) && view >= 0 && view < views.length ? view : 0];
+    return typeof v === "number" && Number.isFinite(v) ? v : 0;
+  }
+  return figure.yawOffset || 0;
+}
+
+export function figureFrame(figure, elapsed, now, view = 0) {
   const poses = figure.path || [figure.a, figure.b];
   const turns = figure.turn || poses.map(() => 0);
   const n = poses.length;
@@ -55,7 +67,7 @@ export function figureFrame(figure, elapsed, now) {
   if (!(step < n)) step = 0; // a tiny negative can round up to n
   const i = Math.floor(step);
   const j = (i + 1) % n;
-  const base = currentYaw(now) + (figure.yawOffset || 0);
+  const base = currentYaw(now) + viewOffset(figure, view);
   const yawFor = (turn) => ({ upper: base + turn, lower: base });
   if (figure.path) {
     const u = step - i;

@@ -19,8 +19,16 @@ export type FigureYaw = number | { upper: number; lower: number };
 interface FigureAngles {
   /** A turn for each pose, in radians once loaded (degrees in the file). */
   turn?: number[];
-  /** A fixed turn for the whole exercise, in radians once loaded (degrees in the file). */
+  /**
+   * A fixed turn for the whole exercise, in radians once loaded (degrees in the file).
+   * Older figures use this. New ones use `views`, which replaces it.
+   */
   yawOffset?: number;
+  /**
+   * A yaw offset for each view, in radians once loaded (degrees in the file). The first is
+   * the main view. Replaces `yawOffset`: when `views` is present, `yawOffset` is ignored.
+   */
+  views?: number[];
   /**
    * Seconds for one loop: all of a `path`, or one a to b to a cycle. Without it, each pose
    * lasts 1.2 seconds. Ignored if it isn't a positive, finite number.
@@ -42,12 +50,15 @@ export const viewYaw: number;
 
 /**
  * The pose and view angle at a moment: `elapsedMs` into the movement (1.2 s a pose, unless the figure sets `loop`) and
- * `nowMs` on the clock that drives the gentle sway.
+ * `nowMs` on the clock that drives the gentle sway. `view` is the index into the figure's `views`
+ * (0, the main view, by default); an index past the end draws the first view. A negative
+ * `elapsedMs` wraps round the loop.
  */
 export function figureFrame(
   figure: Figure,
   elapsedMs: number,
   nowMs: number,
+  view?: number,
 ): { pose: FigurePose; yaw: FigureYaw };
 
 /** SVG elements for a pose (lines, circles, the floor), without the enclosing `<svg>`. */

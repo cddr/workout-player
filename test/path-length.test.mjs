@@ -97,3 +97,15 @@ test("a 96-pose path plays smoothly, with no NaN", () => {
   }
   assert.ok(Number.isFinite(last));
 });
+
+test("the schema accepts views, and rejects ones that aren't numbers", () => {
+  const fig = { path: makePath(4).path };
+  assert.ok(valid(schema.$defs.figure, { ...fig, views: [0] }));
+  assert.ok(valid(schema.$defs.figure, { ...fig, views: [0, 65] }));
+  assert.ok(valid(schema.$defs.figure, { ...fig, views: [0, 65], yawOffset: 5 }));
+  assert.ok(!valid(schema.$defs.figure, { ...fig, views: ["side"] }));
+  assert.ok(!valid(schema.$defs.figure, { ...fig, views: [0, null] }));
+  assert.ok(!valid(schema.$defs.figure, { ...fig, views: 65 }));
+  assert.ok(!valid(schema.$defs.figure, { ...fig, views: [] }));
+  assert.ok(!valid(schema.$defs.figure, { ...fig, views: [0, 1, 2, 3, 4] }));
+});

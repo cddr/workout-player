@@ -62,7 +62,8 @@ A figure is a set of poses. The timer moves from one pose to the next.
 | `b` | pose | The second pose. Used with `a` for a back-and-forth movement, and not with `path` |
 | `path` | list of poses | A loop through several poses, joined by a smooth curve. From 2 to 96 poses. Use alone, without `a` or `b` |
 | `turn` | list of degrees | A view turn for each pose, in the same order as `path` (or `[a, b]`). Use for a twist or a head tilt that needs a different angle |
-| `yawOffset` | degrees | A fixed turn for the whole exercise. Applied on top of the sway |
+| `views` | list of degrees | Optional. A yaw offset for each view of the figure, from 1 to 4. The first is the main view. Applied on top of the sway. Replaces `yawOffset` for new figures |
+| `yawOffset` | degrees | A fixed turn for the whole exercise. Applied on top of the sway. Older figures use it, and it stays readable. Ignored when the figure has `views` |
 | `loop` | seconds | Optional. The time for one loop of a `path`, or one back-and-forth cycle of `a` and `b`. Must be more than 0 |
 
 A figure is either `a` and `b`, or `path`, never both. The thumbnail is the figure's first
@@ -70,6 +71,10 @@ pose: `a` for a back-and-forth movement, or the first item in `path`. It should 
 exercise clearly.
 
 Turns are in degrees in the file. The loader converts them to radians.
+
+`figureFrame(figure, elapsed, now, view = 0)` draws the view at that index in `views`. An
+index past the end draws the first view. A figure without `views` has one view, turned by
+`yawOffset` (or not at all), and ignores the index.
 
 Without `loop`, a `path` spends 1.2 seconds on each pose and an `a`/`b` cycle takes 2.4
 seconds. With `loop`, the poses of a `path` share the time evenly, and an `a`/`b` cycle takes
