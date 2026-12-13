@@ -148,6 +148,14 @@
         "an2": {
           "$ref": "#/$defs/joint",
           "description": "The ankle of the second leg. For a standing or seated pose, y should be 192 (the floor)"
+        },
+        "to": {
+          "$ref": "#/$defs/joint",
+          "description": "The toes of the first leg. Optional. Draws the foot, from an to to. Give it in every pose or none"
+        },
+        "to2": {
+          "$ref": "#/$defs/joint",
+          "description": "The toes of the second leg. Optional. Draws the foot, from an2 to to2. Give it in every pose or none"
         }
       }
     },
@@ -171,7 +179,7 @@
         "path": {
           "type": "array",
           "minItems": 2,
-          "maxItems": 12,
+          "maxItems": 96,
           "items": {
             "$ref": "#/$defs/pose"
           }

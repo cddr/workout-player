@@ -8,7 +8,7 @@ export type JointPosition = [x: number, y: number, z?: number];
 
 /**
  * A pose: joint name to position. Give every pose `head`, `sh`, `hip`, `kn` and `an`; the
- * others (`nk`, `hm`, `sc`, `sh1`, `sh2`, `el`, `wr`, `ha`, `el2`, `wr2`, `ha2`, `kn2`, `an2`)
+ * others (`nk`, `hm`, `sc`, `sh1`, `sh2`, `el`, `wr`, `ha`, `el2`, `wr2`, `ha2`, `kn2`, `an2`, `to`, `to2`)
  * are optional. See docs/exercise-format.md.
  */
 export type FigurePose = Record<string, JointPosition>;
