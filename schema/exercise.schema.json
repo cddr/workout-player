@@ -184,6 +184,11 @@
         },
         "yawOffset": {
           "$ref": "#/$defs/angle"
+        },
+        "loop": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Seconds for one loop of a path, or one a to b to a cycle. Optional. Without it, each pose lasts 1.2 seconds"
         }
       },
       "if": {

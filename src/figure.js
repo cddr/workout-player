@@ -4,6 +4,16 @@
 const figureCycleMs = 2400;
 const figureStepMs = figureCycleMs / 2;
 
+// How long each pose lasts. Without a usable `loop` it is the fixed 1.2 seconds, so old
+// figures play exactly as they always have. A bad `loop` (not a positive finite number)
+// is ignored, not an error, so a stored figure can never stop playing.
+function stepMs(figure, n) {
+  const loop = figure.loop;
+  return typeof loop === "number" && Number.isFinite(loop) && loop > 0
+    ? (loop * 1000) / n
+    : figureStepMs;
+}
+
 export const viewYaw = 25 * Math.PI / 180;
 const swayRad = 0.2;
 const swayMs = 9000;
@@ -37,7 +47,7 @@ export function figureFrame(figure, elapsed, now) {
   const poses = figure.path || [figure.a, figure.b];
   const turns = figure.turn || poses.map(() => 0);
   const n = poses.length;
-  const step = (elapsed / figureStepMs) % n;
+  const step = (elapsed / stepMs(figure, n)) % n;
   const i = Math.floor(step);
   const j = (i + 1) % n;
   const base = currentYaw(now) + (figure.yawOffset || 0);

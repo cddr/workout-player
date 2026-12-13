@@ -21,6 +21,11 @@ interface FigureAngles {
   turn?: number[];
   /** A fixed turn for the whole exercise, in radians once loaded (degrees in the file). */
   yawOffset?: number;
+  /**
+   * Seconds for one loop: all of a `path`, or one a to b to a cycle. Without it, each pose
+   * lasts 1.2 seconds. Ignored if it isn't a positive, finite number.
+   */
+  loop?: number;
 }
 
 /**
@@ -36,7 +41,7 @@ export type Figure =
 export const viewYaw: number;
 
 /**
- * The pose and view angle at a moment: `elapsedMs` into the movement (1.2 s a pose) and
+ * The pose and view angle at a moment: `elapsedMs` into the movement (1.2 s a pose, unless the figure sets `loop`) and
  * `nowMs` on the clock that drives the gentle sway.
  */
 export function figureFrame(
