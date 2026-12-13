@@ -40,6 +40,7 @@ types for all of the above without a separate `@types` package.
 ## Content format
 
 Routines, exercises and figures are JSON files. See [docs/exercise-format.md](docs/exercise-format.md).
+The JSON Schemas are in `schema/` and can be imported as `@cddr/workout-player/schema/<name>.schema.json`.
 
 ## Examples
 

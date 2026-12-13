@@ -10,10 +10,12 @@
     ".": {
       "types": "./src/index.d.ts",
       "default": "./src/index.js"
-    }
+    },
+    "./schema/*": "./schema/*"
   },
   "files": [
     "src",
+    "schema",
     "LICENSE",
     "README.md"
   ],
