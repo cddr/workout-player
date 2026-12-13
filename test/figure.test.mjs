@@ -54,3 +54,21 @@ test("loop of 2.4 matches the old a/b timing, and 1.2 x poses matches the old pa
   for (const { t, now, frame } of before.frames.ab) assert.deepEqual(figureFrame(ab, t, now), frame);
   for (const { t, now, frame } of before.frames.path) assert.deepEqual(figureFrame(path, t, now), frame);
 });
+
+test("a negative elapsed time wraps like one past the end, so it can't throw", () => {
+  const path = [P(0), P(10), P(20), P(30)];
+  const figs = [{ path }, { path, loop: 8 }, { a: P(0), b: P(10) }, { a: P(0), b: P(10), loop: 2.4 }];
+  for (const fig of figs) {
+    // Poses last 1.2 seconds each without a loop, and an a/b figure has two of them
+    const n = fig.path ? path.length : 2;
+    const period = fig.loop ? fig.loop * 1000 : n * 1200;
+    for (const t of [-1, -250, -1200, -1234, -99999]) {
+      const want = figureFrame(fig, ((t % period) + period) % period, 5);
+      // Rounded, because the two times divide to slightly different floating-point steps
+      const round = (f) => JSON.parse(JSON.stringify(f), (k, v) => (typeof v === "number" ? Math.round(v * 1e6) / 1e6 : v));
+      assert.deepEqual(round(figureFrame(fig, t, 5)), round(want), `t = ${t}`);
+    }
+  }
+  assert.doesNotThrow(() => figureFrame({ a: P(0), b: P(10) }, -1e-20, 0));
+  assert.doesNotThrow(() => figureFrame({ a: P(0), b: P(10) }, -Number.MIN_VALUE, 0));
+});

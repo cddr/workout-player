@@ -47,7 +47,12 @@ export function figureFrame(figure, elapsed, now) {
   const poses = figure.path || [figure.a, figure.b];
   const turns = figure.turn || poses.map(() => 0);
   const n = poses.length;
-  const step = (elapsed / stepMs(figure, n)) % n;
+  // Wrap a negative time the way a time past the end wraps. A first animation frame can be
+  // stamped before the page's clock started, and an index of -1 would throw. Positive times
+  // are left as they were, so old figures play exactly as before.
+  let step = (elapsed / stepMs(figure, n)) % n;
+  if (step < 0) step += n;
+  if (!(step < n)) step = 0; // a tiny negative can round up to n
   const i = Math.floor(step);
   const j = (i + 1) % n;
   const base = currentYaw(now) + (figure.yawOffset || 0);
