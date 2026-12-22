@@ -159,6 +159,27 @@
         }
       }
     },
+    "sceneBox": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item", "box", "corners"],
+      "properties": {
+        "item": { "type": "string" },
+        "box": { "type": "string" },
+        "corners": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": { "type": "number" }
+          },
+          "description": "The eight corners, each [x, y, z] in canvas coordinates. They may run off the canvas"
+        }
+      }
+    },
     "angle": {
       "type": "number",
       "minimum": -180,
@@ -201,6 +222,14 @@
             "$ref": "#/$defs/angle"
           },
           "description": "A yaw offset in degrees for each view, the first being the main view. Replaces yawOffset"
+        },
+        "scene": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/sceneBox"
+          },
+          "description": "Equipment to draw behind the figure, the same in every frame. Optional"
         },
         "loop": {
           "type": "number",

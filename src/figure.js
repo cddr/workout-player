@@ -68,6 +68,9 @@ export function figureFrame(figure, elapsed, now, view = 0) {
   const i = Math.floor(step);
   const j = (i + 1) % n;
   const base = currentYaw(now) + viewOffset(figure, view);
+  // The scene (equipment) is the same in every frame. It is only added when the figure has
+  // one, so a figure without equipment gives exactly the frames it always did.
+  const extra = Array.isArray(figure.scene) ? { scene: figure.scene } : {};
   const yawFor = (turn) => ({ upper: base + turn, lower: base });
   if (figure.path) {
     const u = step - i;
@@ -76,6 +79,7 @@ export function figureFrame(figure, elapsed, now, view = 0) {
     return {
       pose: pathPose(poses, i, u),
       yaw: yawFor(turn),
+      ...extra,
     };
   }
   const t = 0.5 - 0.5 * Math.cos(Math.PI * (step - i));
@@ -83,6 +87,7 @@ export function figureFrame(figure, elapsed, now, view = 0) {
   return {
     pose: lerpPose(poses[i], poses[j], t),
     yaw: yawFor(turn),
+    ...extra,
   };
 }
 
@@ -115,7 +120,38 @@ function projectPose(p, yaw) {
   return { points, depth };
 }
 
-export function figureParts(p, yaw = viewYaw) {
+// The convex hull of 2D points (Andrew's monotone chain), in order round the shape.
+function hull(pts) {
+  const sorted = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const half = (list) => {
+    const out = [];
+    for (const pt of list) {
+      while (out.length >= 2 && cross(out[out.length - 2], out[out.length - 1], pt) <= 0) out.pop();
+      out.push(pt);
+    }
+    return out.slice(0, -1);
+  };
+  return [...half(sorted), ...half(sorted.reverse())];
+}
+
+// Draws each box of a scene as a faint block: its outline filled with a light tint, and the
+// edges of its top face. Corners turn with the lower body's yaw, like the feet on the floor.
+function sceneParts(scene, yaw = viewYaw) {
+  const a = typeof yaw === "number" ? yaw : yaw.lower;
+  const c = Math.cos(a), s = Math.sin(a);
+  const round = (n) => Math.round(n * 100) / 100;
+  const str = (pts) => pts.map((pt) => pt.join(",")).join(" ");
+  return scene.map(({ corners }) => {
+    const all = corners.map(([x, y, z = 0]) => [round(100 + (x - 100) * c + z * s), round(y)]);
+    // The top face is the four corners highest on the canvas (smallest y)
+    const top = hull(all.map((pt, i) => [pt, corners[i][1]]).sort((m, n) => m[1] - n[1]).slice(0, 4).map((m) => m[0]));
+    return `<polygon points="${str(hull(all))}" fill="currentColor" fill-opacity="0.08" stroke-opacity="0.3" stroke-width="2"/>`
+      + `<polyline points="${str([...top, top[0]])}" stroke-opacity="0.3" stroke-width="2"/>`;
+  }).join("");
+}
+
+export function figureParts(p, yaw = viewYaw, scene) {
   const { points: q, depth } = projectPose(p, yaw);
   const fade = (d) => (0.35 + 0.65 * Math.min(1, Math.max(0, (d + 30) / 60))).toFixed(2);
   const avgDepth = (...joints) => joints.reduce((sum, j) => sum + depth[j], 0) / joints.length;
@@ -136,6 +172,7 @@ export function figureParts(p, yaw = viewYaw) {
     headMark = `<line x1="${(q.head[0] - x).toFixed(2)}" y1="${(q.head[1] - y).toFixed(2)}" x2="${(q.head[0] + x).toFixed(2)}" y2="${(q.head[1] + y).toFixed(2)}" stroke-width="1.5" stroke-opacity="${fade(depth.head)}"/>`;
   }
   return `<line x1="10" y1="192" x2="190" y2="192" stroke-width="3" opacity="0.3"/>`
+    + (Array.isArray(scene) ? sceneParts(scene, yaw) : "")
     + (q.head ? `<circle cx="${q.head[0]}" cy="${q.head[1]}" r="${headRadius.toFixed(1)}" stroke-opacity="${fade(depth.head)}"/>` : "")
     + headMark
     + (q.nk ? line("sh", "nk") : "")
@@ -148,7 +185,7 @@ export function figureParts(p, yaw = viewYaw) {
     + (q.wr2 ? line(s2, "el2", "wr2", "ha2") : line(s2, "el2", "ha2"));
 }
 
-export function figureMarkup(p, yaw = viewYaw) {
+export function figureMarkup(p, yaw = viewYaw, scene) {
   return `<svg viewBox="0 0 200 200" fill="none" stroke="currentColor"
-      stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${figureParts(p, yaw)}</svg>`;
+      stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${figureParts(p, yaw, scene)}</svg>`;
 }
