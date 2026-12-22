@@ -64,6 +64,7 @@ A figure is a set of poses. The timer moves from one pose to the next.
 | `turn` | list of degrees | A view turn for each pose, in the same order as `path` (or `[a, b]`). Use for a twist or a head tilt that needs a different angle |
 | `views` | list of degrees | Optional. A yaw offset for each view of the figure, from 1 to 4. The first is the main view. Applied on top of the sway. Replaces `yawOffset` for new figures |
 | `yawOffset` | degrees | A fixed turn for the whole exercise. Applied on top of the sway. Older figures use it, and it stays readable. Ignored when the figure has `views` |
+| `scene` | list of boxes | Optional. Equipment to draw behind the figure. See below |
 | `loop` | seconds | Optional. The time for one loop of a `path`, or one back-and-forth cycle of `a` and `b`. Must be more than 0 |
 
 A figure is either `a` and `b`, or `path`, never both. The thumbnail is the figure's first
@@ -75,6 +76,17 @@ Turns are in degrees in the file. The loader converts them to radians.
 `figureFrame(figure, elapsed, now, view = 0)` draws the view at that index in `views`. An
 index past the end draws the first view. A figure without `views` has one view, turned by
 `yawOffset` (or not at all), and ignores the index.
+
+### Scene
+
+`scene` is a list of `{ item, box, corners }`. `corners` is the eight corners of a box, each
+`[x, y, z]` in the same canvas coordinates as the joints (y down, floor at 192). It is the same
+for every frame. The renderer turns the corners with the lower body's yaw, draws their outline
+as a lightly filled shape and the edges of the top face (the four highest corners), after the
+floor line and before the body. A figure without `scene` draws exactly as before.
+
+`figureFrame` returns `scene` alongside `pose` and `yaw` when the figure has one. Pass it on:
+`figureMarkup(pose, yaw, scene)` or `figureParts(pose, yaw, scene)`.
 
 Without `loop`, a `path` spends 1.2 seconds on each pose and an `a`/`b` cycle takes 2.4
 seconds. With `loop`, the poses of a `path` share the time evenly, and an `a`/`b` cycle takes

@@ -16,7 +16,19 @@ export type FigurePose = Record<string, JointPosition>;
 /** Turn about the vertical, in radians. The upper body can turn separately from the lower. */
 export type FigureYaw = number | { upper: number; lower: number };
 
+/**
+ * One box of the equipment a figure uses, in the same canvas coordinates as the joints (y down,
+ * floor near y = 192). `corners` holds its eight corners. Drawn behind the body.
+ */
+export interface SceneBox {
+  item: string;
+  box: string;
+  corners: JointPosition[];
+}
+
 interface FigureAngles {
+  /** Equipment to draw: the same for every frame. Optional. */
+  scene?: SceneBox[];
   /** A turn for each pose, in radians once loaded (degrees in the file). */
   turn?: number[];
   /**
@@ -59,13 +71,16 @@ export function figureFrame(
   elapsedMs: number,
   nowMs: number,
   view?: number,
-): { pose: FigurePose; yaw: FigureYaw };
+): { pose: FigurePose; yaw: FigureYaw; scene?: SceneBox[] };
 
-/** SVG elements for a pose (lines, circles, the floor), without the enclosing `<svg>`. */
-export function figureParts(pose: FigurePose, yaw?: FigureYaw): string;
+/**
+ * SVG elements for a pose (lines, circles, the floor), without the enclosing `<svg>`. Pass the
+ * `scene` that `figureFrame` returns to draw equipment after the floor and before the body.
+ */
+export function figureParts(pose: FigurePose, yaw?: FigureYaw, scene?: SceneBox[]): string;
 
-/** A complete `<svg>` for a pose, drawn in `currentColor`. */
-export function figureMarkup(pose: FigurePose, yaw?: FigureYaw): string;
+/** A complete `<svg>` for a pose, drawn in `currentColor`. Pass `scene` to draw equipment. */
+export function figureMarkup(pose: FigurePose, yaw?: FigureYaw, scene?: SceneBox[]): string;
 
 // ---- Content -------------------------------------------------------------------------
 
